@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Adventure Travel{% endblock %}
+
+{% block content %}
+<div class="pt-8 pb-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">About Adventure Travel</h1>
+            <p class="text-xl text-gray-600">Your trusted partner for Nepal adventures</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Our Story</h2>
+            <p class="text-gray-700 leading-relaxed mb-4">
+                Adventure Travel was founded with a passion for exploring the breathtaking landscapes of Nepal. 
+                We specialize in creating unforgettable experiences that showcase the natural beauty, rich culture, 
+                and warm hospitality that Nepal has to offer.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+                From the towering peaks of the Himalayas to the lush jungles of Chitwan, we curate adventures 
+                that cater to all types of travelers - whether you're seeking spiritual enlightenment, 
+                adrenaline-pumping activities, or cultural immersion.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-mountain text-blue-600 mr-3"></i>
+                    Our Mission
+                </h3>
+                <p class="text-gray-700">
+                    To provide safe, authentic, and memorable travel experiences that connect 
+                    travelers with Nepal's incredible natural beauty and cultural heritage.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-eye text-blue-600 mr-3"></i>
+                    Our Vision
+                </h3>
+                <p class="text-gray-700">
+                    To be Nepal's leading adventure travel company, known for exceptional service, 
+                    sustainable tourism practices, and creating lifelong memories for our guests.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Why Choose Us?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="text-center">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Safety First</h4>
+                    <p class="text-gray-600">Professional guides and comprehensive safety measures</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Local Expertise</h4>
+                    <p class="text-gray-600">Native guides with deep knowledge of Nepal</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Sustainable Tourism</h4>
+                    <p class="text-gray-600">Responsible travel that benefits local communities</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

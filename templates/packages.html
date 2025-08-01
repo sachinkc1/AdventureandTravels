@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block title %}Travel Packages - Discover Your Next Trip{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Explore Our Travel Packages</h1>
+        <p class="text-xl">Discover amazing destinations and create unforgettable memories</p>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="py-8 bg-white border-b">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border border-white/20">
+            <div class="flex flex-col space-y-4">
+                <div class="relative">
+                    <select id="search-destination" class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-300 bg-white shadow-sm">
+                        <option value="">Where do you want to go?</option>
+                        <option value="Everest Base Camp Trek">Everest Base Camp Trek</option>
+                        <option value="Annapurna Circuit Trek">Annapurna Circuit Trek</option>
+                        <option value="Kathmandu Valley Tour">Kathmandu Valley Tour</option>
+                        <option value="Pokhara Lake Adventure">Pokhara Lake Adventure</option>
+                        <option value="Chitwan Safari">Chitwan Safari</option>
+                        <option value="Langtang Valley Trek">Langtang Valley Trek</option>
+                    </select>
+                    <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                        <i class="fas fa-map-marker-alt text-gray-400"></i>
+                    </div>
+                </div>
+                <button id="search-btn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-8 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-search mr-3"></i>Discover Adventures
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Packages Grid -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <!-- Results Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">Travel Packages</h2>
+                <p class="text-gray-600">{{ packages|length }} packages found</p>
+            </div>
+            <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                <label class="text-sm font-medium text-gray-700">View:</label>
+                <button id="view-grid" class="view-btn active">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button id="view-list" class="view-btn">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Packages Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for package in packages %}
+            <div class="package-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center">
+                    <span class="text-gray-600">{{ package.name }}</span>
+                </div>
+                <div class="package-card-content">
+                    <span class="package-type mixed">Adventure</span>
+                    <h3 class="package-title">{{ package.name }}</h3>
+                    <p class="package-location">
+                        <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                        {{ package.location }}
+                    </p>
+                    <p class="package-duration">
+                        <i class="fas fa-clock mr-2 text-gray-400"></i>
+                        {{ package.duration }} Days
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div class="package-price">₹{{ package.price }}</div>
+                        <a href="/package/{{ package.id }}/" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- No Results State -->
+        <div id="no-results" class="hidden text-center py-12">
+            <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">No packages found</h3>
+            <p class="text-gray-500 mb-6">Try adjusting your search criteria or browse our featured packages</p>
+            <a href="/" class="btn-primary">
+                <i class="fas fa-home mr-2"></i>Back to Home
+            </a>
+        </div>
+        
+        <!-- Pagination -->
+        <div id="pagination" class="mt-12 hidden">
+            <div class="pagination">
+                <div class="pagination-info">
+                    <span id="pagination-text">Showing 1-12 of 50 results</span>
+                </div>
+                <div class="pagination-controls">
+                    <button id="prev-page" class="pagination-btn">
+                        <i class="fas fa-chevron-left mr-2"></i>Previous
+                    </button>
+                    <div id="page-numbers" class="flex space-x-1">
+                        <!-- Page numbers will be generated here -->
+                    </div>
+                    <button id="next-page" class="pagination-btn">
+                        Next<i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Destinations -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Popular Destinations</h2>
+            <p class="text-xl text-gray-600">Explore our most loved travel destinations</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="destination-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center rounded-lg mb-4">
+                    <span class="text-gray-600">Everest Base Camp</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Everest Base Camp Trek</h3>
+                <p class="text-gray-600 mb-3">World's highest mountain base</p>
+                <a href="/package/1/" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Explore Package <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="destination-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center rounded-lg mb-4">
+                    <span class="text-gray-600">Annapurna Circuit</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Annapurna Circuit Trek</h3>
+                <p class="text-gray-600 mb-3">Complete mountain circuit</p>
+                <a href="/package/2/" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Explore Package <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="destination-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center rounded-lg mb-4">
+                    <span class="text-gray-600">Kathmandu Valley</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Kathmandu Valley Tour</h3>
+                <p class="text-gray-600 mb-3">UNESCO heritage sites</p>
+                <a href="/package/3/" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Explore Package <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="destination-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center rounded-lg mb-4">
+                    <span class="text-gray-600">Pokhara Lake</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Pokhara Lake Adventure</h3>
+                <p class="text-gray-600 mb-3">Adventure by the lake</p>
+                <a href="/package/4/" class="text-blue-600 hover:text-blue-700 font-medium">
+                    Explore Package <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchBtn = document.getElementById('search-btn');
+    const searchDestination = document.getElementById('search-destination');
+    
+    // Package name to ID mapping
+    const packageMap = {
+        'Everest Base Camp Trek': 1,
+        'Annapurna Circuit Trek': 2,
+        'Kathmandu Valley Tour': 3,
+        'Pokhara Lake Adventure': 4,
+        'Chitwan Safari': 5,
+        'Langtang Valley Trek': 6
+    };
+    
+    searchBtn.addEventListener('click', function() {
+        const selectedPackage = searchDestination.value;
+        
+        if (selectedPackage && packageMap[selectedPackage]) {
+            window.location.href = `/package/${packageMap[selectedPackage]}/`;
+        } else {
+            window.location.href = '/packages/';
+        }
+    });
+    
+    // Also trigger search on Enter key
+    searchDestination.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchBtn.click();
+        }
+    });
+});
+</script>
+{% endblock %}
+
+ 

@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}{{ package.name }} - Adventure Travel{% endblock %}
+
+{% block content %}
+<div class="pt-8 pb-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Package Header -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+            <div class="h-64 bg-gray-300 flex items-center justify-center">
+                <span class="text-2xl text-gray-600">{{ package.name }}</span>
+            </div>
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ package.name }}</h1>
+                        <p class="text-xl text-gray-600 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            {{ package.location }}
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-bold text-blue-600">₹{{ package.price }}</div>
+                        <p class="text-gray-500">per person</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-blue-600 mr-3"></i>
+                        <span class="text-lg">{{ package.duration }} Days</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-blue-600 mr-3"></i>
+                        <span class="text-lg">Adventure Trip</span>
+                    </div>
+                </div>
+                
+                <p class="text-gray-700 text-lg leading-relaxed">{{ package.description }}</p>
+            </div>
+        </div>
+
+        <!-- Package Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Items Needed -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-backpack text-blue-600 mr-3"></i>
+                    Items Needed
+                </h2>
+                <ul class="space-y-2">
+                    {% for item in package.items_needed|split:", " %}
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        {{ item }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Hotel Information -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-hotel text-blue-600 mr-3"></i>
+                    Accommodation
+                </h2>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">{{ package.hotel_name }}</h3>
+                <p class="text-gray-600">{{ package.hotel_details }}</p>
+            </div>
+
+            <!-- Activities -->
+            <div class="bg-white rounded-lg shadow-lg p-6 md:col-span-2">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-mountain text-blue-600 mr-3"></i>
+                    Activities & Adventures
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for activity in package.activities|split:", " %}
+                    <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        {{ activity }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Trip Route Map -->
+            <div class="bg-white rounded-lg shadow-lg p-6 md:col-span-2">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-map text-blue-600 mr-3"></i>
+                    Trip Route Map
+                </h2>
+                <div id="trip-map" class="trip-map"></div>
+            </div>
+        </div>
+
+        <!-- Booking Section -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mt-8 text-center">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Ready to Book?</h2>
+            {% if user.is_authenticated %}
+                <p class="text-gray-600 mb-6">Book this amazing adventure package with just a few clicks!</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/book/{{ package.id }}/" class="btn-primary text-lg px-8 py-3">
+                        <i class="fas fa-calendar-check mr-2"></i>
+                        Book Now
+                    </a>
+                    <a href="/packages/" class="btn-secondary text-lg px-8 py-3">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Packages
+                    </a>
+                </div>
+            {% else %}
+                <p class="text-gray-600 mb-6">Please sign in to book this amazing adventure package</p>
+                <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-user-lock text-blue-600 text-3xl mr-3"></i>
+                        <div class="text-left">
+                            <h3 class="text-lg font-semibold text-gray-800">Login Required</h3>
+                            <p class="text-gray-600">Sign in to book with your saved information</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/login/?next=/book/{{ package.id }}/" class="btn-primary text-lg px-8 py-3">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Sign In to Book
+                    </a>
+                    <a href="/register/?next=/book/{{ package.id }}/" class="btn-secondary text-lg px-8 py-3">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Create Account
+                    </a>
+                </div>
+                <div class="mt-4">
+                    <a href="/packages/" class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Packages
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Sample route data for {{ package.name }}
+const routeData = {
+    1: [ // Everest Base Camp Trek
+        {day: 1, name: "Lukla Airport", lat: 27.6869, lng: 86.7320, desc: "Flight to Lukla, trek to Phakding"},
+        {day: 2, name: "Namche Bazaar", lat: 27.8059, lng: 86.7107, desc: "Trek to Namche Bazaar"},
+        {day: 3, name: "Tengboche", lat: 27.8360, lng: 86.7640, desc: "Visit Tengboche Monastery"},
+        {day: 4, name: "Dingboche", lat: 27.8717, lng: 86.8308, desc: "Acclimatization day"},
+        {day: 5, name: "Lobuche", lat: 27.9654, lng: 86.8092, desc: "Trek to Lobuche"},
+        {day: 6, name: "Everest Base Camp", lat: 28.0026, lng: 86.8527, desc: "Reach Everest Base Camp"},
+        {day: 7, name: "Kala Patthar", lat: 27.9959, lng: 86.8289, desc: "Sunrise view from Kala Patthar"}
+    ],
+    2: [ // Annapurna Circuit Trek
+        {day: 1, name: "Besisahar", lat: 28.2333, lng: 84.4167, desc: "Start of Annapurna Circuit"},
+        {day: 2, name: "Manang", lat: 28.6667, lng: 84.0167, desc: "Acclimatization in Manang"},
+        {day: 3, name: "Yak Kharka", lat: 28.7167, lng: 83.9333, desc: "High altitude camp"},
+        {day: 4, name: "Thorong La Pass", lat: 28.7333, lng: 83.9167, desc: "Highest point of trek"},
+        {day: 5, name: "Muktinath", lat: 28.8167, lng: 83.8667, desc: "Sacred temple visit"},
+        {day: 6, name: "Jomsom", lat: 28.7833, lng: 83.7333, desc: "Windy valley town"}
+    ],
+    3: [ // Kathmandu Valley Tour
+        {day: 1, name: "Kathmandu Durbar Square", lat: 27.7045, lng: 85.3077, desc: "Historic palace complex"},
+        {day: 2, name: "Swayambhunath", lat: 27.7149, lng: 85.2906, desc: "Monkey Temple"},
+        {day: 3, name: "Boudhanath Stupa", lat: 27.7215, lng: 85.3618, desc: "Buddhist stupa"},
+        {day: 4, name: "Pashupatinath", lat: 27.7106, lng: 85.3487, desc: "Hindu temple complex"},
+        {day: 5, name: "Bhaktapur", lat: 27.6710, lng: 85.4298, desc: "Medieval city tour"}
+    ],
+    4: [ // Pokhara Lake Adventure
+        {day: 1, name: "Phewa Lake", lat: 28.2096, lng: 83.9856, desc: "Boating and lakeside walk"},
+        {day: 2, name: "Sarangkot", lat: 28.2444, lng: 83.9519, desc: "Sunrise viewpoint"},
+        {day: 3, name: "World Peace Pagoda", lat: 28.2167, lng: 83.9667, desc: "Hilltop pagoda"},
+        {day: 4, name: "Devi's Fall", lat: 28.1894, lng: 83.9597, desc: "Underground waterfall"},
+        {day: 5, name: "Begnas Lake", lat: 28.1833, lng: 84.0833, desc: "Peaceful lake visit"},
+        {day: 6, name: "Paragliding Site", lat: 28.2167, lng: 83.9500, desc: "Adventure sports"},
+        {day: 7, name: "Mahendra Cave", lat: 28.2667, lng: 83.9833, desc: "Cave exploration"}
+    ],
+    5: [ // Chitwan Safari
+        {day: 1, name: "Chitwan National Park", lat: 27.5291, lng: 84.3542, desc: "Park entrance and briefing"},
+        {day: 2, name: "Elephant Breeding Center", lat: 27.5833, lng: 84.5000, desc: "Baby elephants visit"},
+        {day: 3, name: "Rapti River", lat: 27.5167, lng: 84.3667, desc: "Canoe ride and bird watching"},
+        {day: 4, name: "Tharu Village", lat: 27.5000, lng: 84.4000, desc: "Cultural experience"}
+    ],
+    6: [ // Langtang Valley Trek
+        {day: 1, name: "Syabrubesi", lat: 28.1667, lng: 85.3667, desc: "Trek starting point"},
+        {day: 2, name: "Lama Hotel", lat: 28.2167, lng: 85.4167, desc: "Forest lodge stay"},
+        {day: 3, name: "Langtang Village", lat: 28.2167, lng: 85.5167, desc: "Traditional village"},
+        {day: 4, name: "Kyanjin Gompa", lat: 28.2167, lng: 85.5667, desc: "Buddhist monastery"},
+        {day: 5, name: "Tserko Ri", lat: 28.2333, lng: 85.5833, desc: "Viewpoint climb"},
+        {day: 6, name: "Yak Cheese Factory", lat: 28.2167, lng: 85.5500, desc: "Local cheese tasting"}
+    ]
+};
+
+const packageId = {{ package.id }};
+const stopovers = routeData[packageId] || [];
+
+if (stopovers.length > 0) {
+    const startIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+    });
+
+    const endIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/149/149071.png',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+    });
+
+    const defaultIcon = L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/854/854878.png',
+        iconSize: [25, 25],
+        iconAnchor: [12, 25],
+        popupAnchor: [0, -25]
+    });
+
+    const map = L.map('trip-map', {
+        fullscreenControl: true,
+    }).setView([stopovers[0].lat, stopovers[0].lng], 8);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    const route = [];
+    let totalDistance = 0;
+
+    for (let i = 0; i < stopovers.length; i++) {
+        const stop = stopovers[i];
+        const position = [stop.lat, stop.lng];
+        route.push(position);
+
+        let icon = defaultIcon;
+        if (i === 0) icon = startIcon;
+        if (i === stopovers.length - 1) icon = endIcon;
+
+        const marker = L.marker(position, { icon }).addTo(map);
+        marker.bindPopup(`
+            <div style="min-width: 200px;">
+                <h4 style="margin: 0 0 8px 0; color: #2563eb;">Day ${stop.day}: ${stop.name}</h4>
+                <p style="margin: 0; font-size: 14px;">${stop.desc}</p>
+            </div>
+        `);
+
+        if (i > 0) {
+            const prevStop = stopovers[i - 1];
+            const distance = map.distance([prevStop.lat, prevStop.lng], position) / 1000;
+            totalDistance += distance;
+            
+            const midpoint = [
+                (prevStop.lat + stop.lat) / 2,
+                (prevStop.lng + stop.lng) / 2
+            ];
+            
+            L.marker(midpoint, {
+                icon: L.divIcon({
+                    className: 'distance-label',
+                    html: `<div style="background: rgba(37, 99, 235, 0.9); color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; font-weight: bold;">${distance.toFixed(1)} km</div>`,
+                    iconSize: [60, 20],
+                    iconAnchor: [30, 10]
+                })
+            }).addTo(map);
+        }
+    }
+
+    L.polyline(route, {
+        color: '#2563eb',
+        weight: 4,
+        opacity: 0.8,
+        dashArray: '10, 5'
+    }).addTo(map);
+
+    const group = new L.featureGroup(route.map(pos => L.marker(pos)));
+    map.fitBounds(group.getBounds().pad(0.1));
+
+    const info = L.control({position: 'bottomright'});
+    info.onAdd = function() {
+        const div = L.DomUtil.create('div', 'info');
+        div.innerHTML = `
+            <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <strong>Total Distance:</strong> ${totalDistance.toFixed(1)} km<br>
+                <strong>Duration:</strong> {{ package.duration }} Days
+            </div>
+        `;
+        return div;
+    };
+    info.addTo(map);
+} else {
+    document.getElementById('trip-map').innerHTML = '<div style="padding: 40px; text-align: center; color: #666;">Route map not available for this package</div>';
+}
+</script>
+{% endblock %}

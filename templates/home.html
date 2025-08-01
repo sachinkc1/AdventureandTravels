@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Discover Your Next Trip{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="relative max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">
+            Discover Your Next Adventure
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+            Explore breathtaking destinations, create unforgettable memories, and embark on incredible journeys with our curated travel packages.
+        </p>
+        
+        <!-- Search Section -->
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border border-white/20">
+            <div class="flex flex-col space-y-4">
+                <div class="relative">
+                    <select id="search-destination" class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-xl bg-white-600 text-black focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-300 bg-white shadow-sm">
+                        <option value="">Where do you want to go?</option>
+                        <option value="Everest Base Camp Trek">Everest Base Camp Trek</option>
+                        <option value="Annapurna Circuit Trek">Annapurna Circuit Trek</option>
+                        <option value="Kathmandu Valley Tour">Kathmandu Valley Tour</option>
+                        <option value="Pokhara Lake Adventure">Pokhara Lake Adventure</option>
+                        <option value="Chitwan Safari">Chitwan Safari</option>
+                        <option value="Langtang Valley Trek">Langtang Valley Trek</option>
+                    </select>
+                    <div class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                        <i class="fas fa-map-marker-alt text-gray-400"></i>
+                    </div>
+                </div>
+                <button id="search-btn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-8 rounded-xl bg-white text-blackhover:from-blue-700 hover:to-purple-700 transition-all duration-300 font-semibold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-search mr-3"></i>Discover Adventures
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Packages -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Adventures</h2>
+            <p class="text-xl text-gray-600">Handpicked destinations for your next unforgettable journey</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for package in packages %}
+            <div class="package-card">
+                <div class="w-full h-48 bg-gray-300 flex items-center justify-center">
+                    <span class="text-gray-600">{{ package.name }}</span>
+                </div>
+                <div class="package-card-content">
+                    <span class="package-type mixed">Adventure</span>
+                    <h3 class="package-title">{{ package.name }}</h3>
+                    <p class="package-location">
+                        <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                        {{ package.location }}
+                    </p>
+                    <p class="package-duration">
+                        <i class="fas fa-clock mr-2 text-gray-400"></i>
+                        {{ package.duration }} Days
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div class="package-price">₹{{ package.price }}</div>
+                        <a href="/package/{{ package.id }}/" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="/packages" class="btn-primary text-lg px-8 py-3">
+                View All Packages
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Choose Adventure Travel?</h2>
+            <p class="text-xl text-gray-600">We make your travel dreams come true</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Safe & Secure</h3>
+                <p class="text-gray-600">Your safety is our top priority. All our packages include comprehensive travel insurance.</p>
+            </div>
+            <div class="text-center">
+                <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-star text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Premium Experience</h3>
+                <p class="text-gray-600">Carefully curated experiences with handpicked hotels and activities for the best value.</p>
+            </div>
+            <div class="text-center">
+                <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-headset text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">24/7 Support</h3>
+                <p class="text-gray-600">Round-the-clock customer support to assist you before, during, and after your trip.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Call to Action -->
+<section class="py-16 bg-blue-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-4">Ready for Your Next Adventure?</h2>
+        <p class="text-xl mb-8">Join thousands of travelers who have discovered amazing destinations with us.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/packages" class="btn-secondary text-lg px-8 py-3">
+                Explore Packages
+            </a>
+            <a href="/register" class="btn-primary text-lg px-8 py-3">
+                Get Started
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchBtn = document.getElementById('search-btn');
+    const searchDestination = document.getElementById('search-destination');
+    
+    // Package name to ID mapping
+    const packageMap = {
+        'Everest Base Camp Trek': 1,
+        'Annapurna Circuit Trek': 2,
+        'Kathmandu Valley Tour': 3,
+        'Pokhara Lake Adventure': 4,
+        'Chitwan Safari': 5,
+        'Langtang Valley Trek': 6
+    };
+    
+    searchBtn.addEventListener('click', function() {
+        const selectedPackage = searchDestination.value;
+        
+        if (selectedPackage && packageMap[selectedPackage]) {
+            window.location.href = `/package/${packageMap[selectedPackage]}/`;
+        } else {
+            window.location.href = '/packages/';
+        }
+    });
+    
+    // Also trigger search on Enter key
+    searchDestination.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchBtn.click();
+        }
+    });
+});
+</script>
+{% endblock %}
+
+ 

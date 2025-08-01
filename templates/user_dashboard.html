@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard - Adventure Travel{% endblock %}
+
+{% block content %}
+<div class="pt-8 pb-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <!-- Breadcrumb -->
+        <nav class="mb-6">
+            <div class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="/" class="hover:text-blue-600">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-gray-800 font-medium">Dashboard</span>
+            </div>
+        </nav>
+        
+        <!-- Welcome Section -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 mb-8 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Welcome back, {{ user.first_name }}!</h1>
+                    <p class="text-blue-100">Ready for your next adventure?</p>
+                </div>
+                <div class="hidden md:block">
+                    <i class="fas fa-mountain text-6xl text-white/20"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-calendar-check text-blue-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Total Bookings</p>
+                        <p class="text-2xl font-bold text-gray-800">{{ total_bookings }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-rupee-sign text-green-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Total Spent</p>
+                        <p class="text-2xl font-bold text-gray-800">₹{{ total_spent }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="bg-purple-100 p-3 rounded-full">
+                        <i class="fas fa-star text-purple-600 text-xl"></i>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm text-gray-600">Adventure Points</p>
+                        <p class="text-2xl font-bold text-gray-800">{{ total_bookings|add:"0" }}0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Profile Information</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Full Name</label>
+                        <p class="text-gray-800">{{ user.first_name }} {{ user.last_name }}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Email</label>
+                        <p class="text-gray-800">{{ user.email }}</p>
+                    </div>
+                    {% if user_profile %}
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Phone</label>
+                        <p class="text-gray-800">{{ user_profile.phone|default:"Not provided" }}</p>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <label class="text-sm font-medium text-gray-600">Member Since</label>
+                        <p class="text-gray-800">{{ user.date_joined|date:"F Y" }}</p>
+                    </div>
+                </div>
+                <a href="/edit-profile/" class="mt-4 w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors block text-center">
+                    Edit Profile
+                </a>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="/packages/" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-search text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Browse Packages</h3>
+                            <p class="text-sm text-gray-600">Discover new adventures</p>
+                        </div>
+                    </a>
+                    
+                    <a href="/contact/" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-headset text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Contact Support</h3>
+                            <p class="text-sm text-gray-600">Get help with your bookings</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="bg-purple-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-gift text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Refer Friends</h3>
+                            <p class="text-sm text-gray-600">Earn rewards for referrals</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-download text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Download App</h3>
+                            <p class="text-sm text-gray-600">Get our mobile app</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">My Bookings</h2>
+                <a href="/packages/" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-plus mr-2"></i>New Booking
+                </a>
+            </div>
+            
+            {% if user_bookings %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Package</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Travel Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Travelers</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Booking Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for booking in user_bookings %}
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ booking.package_name }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.travel_date }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.travelers }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                    Confirmed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-12">
+                <i class="fas fa-calendar-times text-4xl text-gray-300 mb-4"></i>
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">No bookings yet</h3>
+                <p class="text-gray-500 mb-6">Start your adventure by booking your first package!</p>
+                <a href="/packages/" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-search mr-2"></i>Browse Packages
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

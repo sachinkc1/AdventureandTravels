@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ package.name }} - Adventure Travel{% endblock %}
+
+{% block content %}
+<div class="pt-8 pb-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Book Your Adventure</h1>
+            
+            <!-- Package Summary -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                <h2 class="text-xl font-semibold mb-4">{{ package.name }}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <span class="text-gray-600">Duration:</span>
+                        <span class="font-semibold">{{ package.duration }} Days</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">Location:</span>
+                        <span class="font-semibold">{{ package.location }}</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-600">Price:</span>
+                        <span class="font-semibold text-blue-600">₹{{ package.price }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <form method="post">
+                {% csrf_token %}
+                
+                <!-- User Information Display -->
+                <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-user text-blue-600 mr-2"></i>Booking Information
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Full Name</label>
+                            <p class="text-gray-800 font-semibold">{{ user.first_name }} {{ user.last_name|default:user.username }}</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Email</label>
+                            <p class="text-gray-800 font-semibold">{{ user.email }}</p>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-600">Phone</label>
+                            {% if user_profile.phone %}
+                                <p class="text-gray-800 font-semibold">{{ user_profile.phone }}</p>
+                            {% else %}
+                                <div class="mt-2">
+                                    <input type="tel" name="phone" class="form-input" placeholder="Enter your phone number" required>
+                                    <p class="text-sm text-gray-500 mt-1">Please add your phone number</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-600">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Need to update your information? <a href="/edit-profile/" class="text-blue-600 hover:underline">Edit your profile</a>
+                    </div>
+                </div>
+                
+                <!-- Booking Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="form-label">Number of Travelers</label>
+                        <select name="travelers" class="form-select" required>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Travel Date</label>
+                        <input type="date" name="travel_date" class="form-input" required min="{{ today|date:'Y-m-d' }}">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="form-label">Special Requirements</label>
+                        <textarea name="requirements" class="form-textarea" rows="3" placeholder="Any special requirements or dietary restrictions (optional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold mb-4">Payment Method</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment_method" value="upi" class="mr-3" required>
+                            <i class="fas fa-mobile-alt text-blue-600 mr-2"></i>
+                            UPI Payment
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment_method" value="card" class="mr-3" required>
+                            <i class="fas fa-credit-card text-blue-600 mr-2"></i>
+                            Credit/Debit Card
+                        </label>
+                        <label class="flex items-center p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment_method" value="bank" class="mr-3" required>
+                            <i class="fas fa-university text-blue-600 mr-2"></i>
+                            Bank Transfer
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Total Amount -->
+                <div class="mt-8 p-6 bg-blue-50 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold">Total Amount:</span>
+                        <span class="text-2xl font-bold text-blue-600">₹{{ package.price }}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">*Final amount may vary based on number of travelers</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mt-8 flex gap-4">
+                    <button type="submit" class="btn-primary flex-1">
+                        <i class="fas fa-credit-card mr-2"></i>
+                        Proceed to Payment
+                    </button>
+                    <a href="/package/{{ package.id }}/" class="btn-secondary px-6">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

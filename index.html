@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Travel - Discover Your Next Trip</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold text-blue-600">
+                        <i class="fas fa-map-marked-alt mr-2"></i>Adventure Travel
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/packages" class="nav-link">Packages</a>
+                    <a href="/about" class="nav-link">About</a>
+                    <a href="/contact" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div id="auth-buttons">
+                        <a href="/login" class="btn-secondary">Login</a>
+                        <a href="/register" class="btn-primary">Register</a>
+                    </div>
+                    <div id="user-menu" class="hidden">
+                        <div class="relative">
+                            <button id="user-menu-btn" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600">
+                                <img id="user-avatar" src="static/images/default-avatar.png" alt="User" class="w-8 h-8 rounded-full">
+                                <span id="user-name">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div id="user-dropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden">
+                                <a href="/dashboard" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-user mr-2"></i>Dashboard
+                                </a>
+                                <a href="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-cog mr-2"></i>Profile
+                                </a>
+                                <a href="/bookings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-ticket-alt mr-2"></i>My Bookings
+                                </a>
+                                <hr class="my-1">
+                                <button id="logout-btn" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="/" class="block py-2 text-gray-700 hover:text-blue-600">Home</a>
+                <a href="/packages" class="block py-2 text-gray-700 hover:text-blue-600">Packages</a>
+                <a href="/about" class="block py-2 text-gray-700 hover:text-blue-600">About</a>
+                <a href="/contact" class="block py-2 text-gray-700 hover:text-blue-600">Contact</a>
+                <div id="mobile-auth" class="pt-4 border-t">
+                    <a href="/login" class="block py-2 text-gray-700 hover:text-blue-600">Login</a>
+                    <a href="/register" class="block py-2 text-gray-700 hover:text-blue-600">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+            <div class="absolute inset-0 bg-black opacity-20"></div>
+            <div class="relative max-w-7xl mx-auto px-4 text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    Discover Your Next Adventure
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                    Explore breathtaking destinations, create unforgettable memories, and embark on incredible journeys with our curated travel packages.
+                </p>
+                
+                <!-- Search Section -->
+                <div class="bg-white rounded-lg p-6 shadow-lg max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                            <select id="search-destination" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select Destination</option>
+                                <option value="Everest Base Camp Trek">Everest Base Camp Trek</option>
+                                <option value="Annapurna Circuit Trek">Annapurna Circuit Trek</option>
+                                <option value="Kathmandu Valley Tour">Kathmandu Valley Tour</option>
+                                <option value="Pokhara Lake Adventure">Pokhara Lake Adventure</option>
+                                <option value="Chitwan Safari">Chitwan Safari</option>
+                                <option value="Langtang Valley Trek">Langtang Valley Trek</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Trip Type</label>
+                            <select id="search-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Types</option>
+                                <option value="solo">Solo</option>
+                                <option value="group">Group</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button id="search-btn" class="w-full bg-blue-600 text-white py-2 px-6 rounded-md hover:bg-blue-700 transition duration-300">
+                                <i class="fas fa-search mr-2"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Packages -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Adventures</h2>
+                    <p class="text-xl text-gray-600">Handpicked destinations for your next unforgettable journey</p>
+                </div>
+                
+                <div id="featured-packages" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Sample Package Cards -->
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="Manali" class="w-full h-48 object-cover">
+                        <div class="package-card-content">
+                            <span class="package-type solo">Solo</span>
+                            <h3 class="package-title">Manali Adventure</h3>
+                            <p class="package-location">
+                                <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                                Manali, Himachal Pradesh
+                            </p>
+                            <p class="package-duration">
+                                <i class="fas fa-clock mr-2 text-gray-400"></i>
+                                5 Days
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="package-price">₹12,500</div>
+                                <a href="/package/1" class="btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop" alt="Goa" class="w-full h-48 object-cover">
+                        <div class="package-card-content">
+                            <span class="package-type group">Group</span>
+                            <h3 class="package-title">Goa Beach Paradise</h3>
+                            <p class="package-location">
+                                <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                                Goa, India
+                            </p>
+                            <p class="package-duration">
+                                <i class="fas fa-clock mr-2 text-gray-400"></i>
+                                7 Days
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="package-price">₹18,000</div>
+                                <a href="/package/2" class="btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="package-card">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop" alt="Rishikesh" class="w-full h-48 object-cover">
+                        <div class="package-card-content">
+                            <span class="package-type mixed">Mixed</span>
+                            <h3 class="package-title">Rishikesh Yoga Retreat</h3>
+                            <p class="package-location">
+                                <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                                Rishikesh, Uttarakhand
+                            </p>
+                            <p class="package-duration">
+                                <i class="fas fa-clock mr-2 text-gray-400"></i>
+                                4 Days
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="package-price">₹8,500</div>
+                                <a href="/package/3" class="btn-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="/packages" class="btn-primary text-lg px-8 py-3">
+                        View All Packages
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Choose Adventure Travel?</h2>
+                    <p class="text-xl text-gray-600">We make your travel dreams come true</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Safe & Secure</h3>
+                        <p class="text-gray-600">Your safety is our top priority. All our packages include comprehensive travel insurance.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-star text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Premium Experience</h3>
+                        <p class="text-gray-600">Carefully curated experiences with handpicked hotels and activities for the best value.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-headset text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">24/7 Support</h3>
+                        <p class="text-gray-600">Round-the-clock customer support to assist you before, during, and after your trip.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-16 bg-blue-600 text-white">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-4">Ready for Your Next Adventure?</h2>
+                <p class="text-xl mb-8">Join thousands of travelers who have discovered amazing destinations with us.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/packages" class="btn-secondary text-lg px-8 py-3">
+                        Explore Packages
+                    </a>
+                    <a href="/register" class="btn-primary text-lg px-8 py-3">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Adventure Travel</h3>
+                    <p class="text-gray-300">Discover amazing destinations and create unforgettable memories with our curated travel packages.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="/packages" class="text-gray-300 hover:text-white">Packages</a></li>
+                        <li><a href="/about" class="text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="/contact" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-xl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 Adventure Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50"></div>
+
+    <script src="static/js/main.js"></script>
+    <script src="static/js/home.js"></script>
+</body>
+</html> 
